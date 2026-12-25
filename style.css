@@ -98,6 +98,7 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: super; }
   transition: background 0.15s, color 0.15s;
 }
 .btn:hover { text-decoration: none; }
+.btn-arrow { display: inline-block; width: .88em; height: .88em; margin: 0 .05em 0 .065em; vertical-align: -.09em; fill: currentColor; }
 .btn-solid { background: var(--ink); color: var(--on-ink); }
 .btn-solid:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
 .btn-line { color: var(--ink); }
