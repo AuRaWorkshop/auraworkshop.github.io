@@ -110,6 +110,7 @@
     ctx.fill();
     ctx.clip();
 
+
     // lane markings (scrolling toward viewer = ego moving forward)
     [-1.5, -0.5, 0.5, 1.5].forEach(m => {
       const x = ox + m * laneW;
@@ -266,6 +267,66 @@
     });
   });
   io.observe(canvas);
+})();
+
+
+// ---- AURORA -------------------------------------------------------------------
+// Animates every <canvas class="aurora">. Each column of a small canvas gets one
+// vertical ray of light; CSS blurs and stretches it into a soft curtain.
+(function () {
+  const canvases = [...document.querySelectorAll('canvas.aurora')];
+  if (!canvases.length) return;
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const W = 200, H = 100;
+  const items = canvases.map(c => {
+    c.width = W; c.height = H;
+    return { c, ctx: c.getContext('2d'), seed: Math.random() * 100, visible: false };
+  });
+
+  function paint({ ctx, seed }, t) {
+    t += seed;
+    ctx.clearRect(0, 0, W, H);
+    for (let x = 0; x < W; x++) {
+      const wave = Math.sin(x * 0.03 + t * 0.35) * 0.55
+                 + Math.sin(x * 0.012 - t * 0.21) * 0.30
+                 + Math.sin(x * 0.085 + t * 0.70) * 0.15;
+      const base = H * (0.66 + wave * 0.14);
+      const fold = 0.5 + 0.5 * Math.sin(x * 0.05 - t * 0.5 + 2 * Math.sin(x * 0.02 + t * 0.27));
+      const glow = 0.2 + 0.8 * fold * fold;
+      const tall = H * (0.28 + 0.3 * (0.5 + 0.5 * Math.sin(x * 0.025 + t * 0.31)));
+      const top  = base - tall;
+      const g = ctx.createLinearGradient(0, base + 3, 0, top);
+      g.addColorStop(0.00, 'rgba(90,240,175,0)');
+      g.addColorStop(0.07, `rgba(90,240,175,${0.95 * glow})`);
+      g.addColorStop(0.40, `rgba(50,200,195,${0.5 * glow})`);
+      g.addColorStop(0.80, `rgba(140,110,255,${0.28 * glow})`);
+      g.addColorStop(1.00, 'rgba(140,110,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, top, 1, tall + 3);
+    }
+  }
+
+  let t = 0, last = 0, running = false;
+  function frame(now) {
+    if (now - last > 40) {                 // ~25 fps is plenty for slow light
+      t += 0.012;
+      items.forEach(it => { if (it.visible) paint(it, t); });
+      last = now;
+    }
+    if (items.some(it => it.visible)) requestAnimationFrame(frame);
+    else running = false;
+  }
+
+  items.forEach(it => paint(it, 0));
+  if (reduceMotion) return;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { items.find(it => it.c === e.target).visible = e.isIntersecting; });
+    if (!running && items.some(it => it.visible)) { running = true; requestAnimationFrame(frame); }
+  });
+  items.forEach(it => io.observe(it.c));
 })();
 
 

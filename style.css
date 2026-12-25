@@ -344,6 +344,36 @@ footer { background: var(--ink); color: rgba(255,255,255,0.7); padding: 3.5rem 0
 .foot-meta p + p { margin-top: 0.3rem; }
 footer a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; }
 
+/* ---- AURORA ---- */
+/* Painted by script.js on a small canvas; blur turns it into soft light. */
+canvas.aurora {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(var(--blur, 20px));
+}
+
+/* A faint glow drifting across the white hero, behind the title */
+#hero { position: relative; overflow: hidden; }
+#hero .wrap { position: relative; }
+#hero .aurora {
+  left: 0; top: -4rem;
+  width: 100%; height: 34rem;
+  filter: blur(26px) saturate(170%);
+  -webkit-mask-image: linear-gradient(#000 30%, transparent 85%);
+  mask-image: linear-gradient(#000 30%, transparent 85%);
+}
+
+/* The dark footer as a night sky above the wordmark */
+footer { position: relative; overflow: hidden; padding-top: 11rem; }
+footer .foot { position: relative; }
+footer .aurora {
+  left: -5%; top: -10%;
+  width: 110%; height: 95%;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent 92%);
+  mask-image: linear-gradient(#000 40%, transparent 92%);
+}
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 980px) {
   :root { --gutter: 1.75rem; }
@@ -401,4 +431,6 @@ footer a { color: #fff; text-decoration: underline; text-decoration-color: rgba(
   .rules dt { border-bottom: 0; padding-bottom: 0.1rem; }
   .organizers { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; }
   .foot-meta { text-align: left; }
+  footer { padding-top: 8rem; }
+  #hero .aurora { height: 26rem; }
 }
