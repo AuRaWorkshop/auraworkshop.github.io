@@ -64,21 +64,21 @@
 
   function drawEgo(x, y, R) {
     const cw = R * 0.18, cl = R * 0.28;
-    drawCar(x, y, cw, cl, 'rgba(13,27,42,0.95)', 'rgba(0,212,255,0.85)');
+    drawCar(x, y, cw, cl, 'rgba(11,18,38,0.95)', 'rgba(140,155,255,0.85)');
     // windshield hint
     roundRect(x - cw * 0.3, y - cl * 0.34, cw * 0.6, cl * 0.3, cw * 0.15);
-    ctx.fillStyle = 'rgba(0,212,255,0.18)';
+    ctx.fillStyle = 'rgba(140,155,255,0.18)';
     ctx.fill();
     // glowing bumper radar sensor
     const sy = y - cl / 2;
     const grd = ctx.createRadialGradient(x, sy, 0, x, sy, 10);
-    grd.addColorStop(0, 'rgba(0,212,255,0.9)');
-    grd.addColorStop(1, 'rgba(0,212,255,0)');
+    grd.addColorStop(0, 'rgba(140,155,255,0.9)');
+    grd.addColorStop(1, 'rgba(140,155,255,0)');
     ctx.fillStyle = grd;
     ctx.beginPath();
     ctx.arc(x, sy, 10, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#00d4ff';
+    ctx.fillStyle = '#a3afff';
     ctx.beginPath();
     ctx.arc(x, sy, 2.2, 0, Math.PI * 2);
     ctx.fill();
@@ -106,7 +106,7 @@
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, R + 2, 0, Math.PI * 2);
-    ctx.fillStyle = '#08131e';
+    ctx.fillStyle = '#0c1222';
     ctx.fill();
     ctx.clip();
 
@@ -116,7 +116,7 @@
       ctx.beginPath();
       if (Math.abs(m) > 1) {                  // outer road edges (solid)
         ctx.setLineDash([]);
-        ctx.strokeStyle = 'rgba(0,212,255,0.10)';
+        ctx.strokeStyle = 'rgba(140,155,255,0.10)';
       } else {                                // inner lane dividers (dashed)
         ctx.setLineDash([H * 0.06, H * 0.05]);
         ctx.lineDashOffset = dash;
@@ -133,13 +133,13 @@
     for (let i = 1; i <= 4; i++) {
       ctx.beginPath();
       ctx.arc(ox, oy, maxRange * i / 4, fwdAngle - FOV, fwdAngle + FOV);
-      ctx.strokeStyle = `rgba(0,212,255,${0.05 + i * 0.018})`;
+      ctx.strokeStyle = `rgba(140,155,255,${0.05 + i * 0.018})`;
       ctx.lineWidth = 1;
       ctx.stroke();
     }
 
     // field-of-view edges
-    ctx.strokeStyle = 'rgba(0,212,255,0.12)';
+    ctx.strokeStyle = 'rgba(140,155,255,0.12)';
     ctx.lineWidth = 1;
     [-FOV, FOV].forEach(s => {
       ctx.beginPath();
@@ -159,13 +159,13 @@
       ctx.moveTo(ox, oy);
       ctx.arc(ox, oy, maxRange, fwdAngle + a0, fwdAngle + a1);
       ctx.closePath();
-      ctx.fillStyle = `rgba(0,212,255,${0.16 * tri})`;
+      ctx.fillStyle = `rgba(140,155,255,${0.16 * tri})`;
       ctx.fill();
     }
     const bx = px(beamAz, maxRange), by = py(beamAz, maxRange);
     const beamGrad = ctx.createLinearGradient(ox, oy, bx, by);
-    beamGrad.addColorStop(0, 'rgba(0,212,255,0.9)');
-    beamGrad.addColorStop(1, 'rgba(0,212,255,0)');
+    beamGrad.addColorStop(0, 'rgba(140,155,255,0.9)');
+    beamGrad.addColorStop(1, 'rgba(140,155,255,0)');
     ctx.strokeStyle = beamGrad;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -191,26 +191,26 @@
       const carL = v.len * R;
       const carW = carL * 0.52;
 
-      if (inFov) drawCar(x, y, carW, carL, 'rgba(120,170,200,0.10)', null);
+      if (inFov) drawCar(x, y, carW, carL, 'rgba(140,160,220,0.10)', null);
 
       if (v.alpha > 0.02) {
         const grd = ctx.createRadialGradient(x, y, 0, x, y, carL * 0.95);
-        grd.addColorStop(0, `rgba(0,255,150,${0.45 * v.alpha})`);
-        grd.addColorStop(1, 'rgba(0,255,150,0)');
+        grd.addColorStop(0, `rgba(70,214,170,${0.45 * v.alpha})`);
+        grd.addColorStop(1, 'rgba(70,214,170,0)');
         ctx.fillStyle = grd;
         ctx.beginPath();
         ctx.arc(x, y, carL * 0.95, 0, Math.PI * 2);
         ctx.fill();
 
-        drawCar(x, y, carW, carL, null, `rgba(0,255,150,${0.9 * v.alpha})`);
+        drawCar(x, y, carW, carL, null, `rgba(70,214,170,${0.9 * v.alpha})`);
 
         // Doppler velocity vector: up = receding (green), down = approaching (warm)
         const dir  = v.vrel >= 0 ? -1 : 1;
         const vlen = Math.min(Math.abs(v.vrel) / 0.0016, 1) * carL * 1.2 + 4;
         const vy   = y + dir * vlen;
         const vcol = v.vrel >= 0
-          ? `rgba(0,255,150,${v.alpha})`
-          : `rgba(255,140,90,${v.alpha})`;
+          ? `rgba(70,214,170,${v.alpha})`
+          : `rgba(255,128,92,${v.alpha})`;
         ctx.strokeStyle = vcol;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -229,7 +229,7 @@
     // subtle rim
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(0,212,255,0.15)';
+    ctx.strokeStyle = 'rgba(140,155,255,0.15)';
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -324,9 +324,9 @@
 
   function setActive() {
     const scrollY = window.scrollY + 80;
-    let current = sections[0];
+    let current = null;
     sections.forEach(s => { if (s.offsetTop <= scrollY) current = s; });
-    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+    links.forEach(a => a.classList.toggle('active', !!current && a.getAttribute('href') === '#' + current.id));
   }
 
   window.addEventListener('scroll', setActive, { passive: true });

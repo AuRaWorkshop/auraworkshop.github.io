@@ -6,26 +6,23 @@
   <!-- <meta name="description" content="AuRa: 1st Workshop on Automotive Radar @ NeurIPS 2026, Sydney, Australia."> -->
   <meta name="description" content="AuRa: 1st Workshop on Automotive Radar @ TBD.">
   <title>AuRa: 1st Workshop on Automotive Radar @ TBD</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c1222'/><path d='M7 23a12.7 12.7 0 0 1 18 0' fill='none' stroke='%23fff' stroke-width='2.6'/><path d='M11.5 27a6.4 6.4 0 0 1 9 0' fill='none' stroke='%232f45ff' stroke-width='2.6'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- Navigation -->
   <nav id="navbar">
-    <div class="nav-container">
-      <!-- <a class="nav-brand" href="#">AuRa <span class="nav-conf">@ NeurIPS 2026</span></a> -->
-      <a class="nav-brand" href="#">AuRa <span class="nav-conf">@ TBD</span></a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+    <div class="wrap nav-row">
+      <a class="nav-brand" href="#">AuRa<span class="nav-conf">@ TBD</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#speakers">Speakers</a></li>
-        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#schedule">Program</a></li>
         <li><a href="#cfp">Call for Papers</a></li>
         <li><a href="#organizers">Organizers</a></li>
       </ul>
@@ -33,343 +30,216 @@
   </nav>
 
   <!-- Hero -->
-  <section id="hero">
-    <div class="hero-inner">
-      <div class="hero-head">
-        <!-- <div class="hero-badge">NeurIPS 2026 Workshop</div> -->
+  <header id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-title">
+        <p class="hero-kicker">1<sup>st</sup> Workshop on Automotive Radar</p>
         <h1>AuRa</h1>
-        <h2 class="hero-subtitle">1<sup>st</sup> Workshop on Automotive Radar</h2>
       </div>
       <div class="hero-radar">
         <canvas id="radarCanvas"></canvas>
       </div>
-      <div class="hero-body">
-        <p class="hero-meta">
-          <!-- <span>📍 Sydney, Australia</span>
-          <span class="separator">·</span>
-          <span>🗓 December 2026</span> -->
-          <span>📍 TBD </span>
-          <span class="separator">·</span>
-          <span>🗓 TBD </span>
-        </p>
-        <p class="hero-desc">Discover what automotive radar can and cannot do today, why it matters for autonomous driving, and how perception and simulation research can push it further together.</p>
+    </div>
+
+    <div class="wrap">
+      <dl class="hero-facts">
+        <div><dt>Venue</dt><dd>TBD</dd></div>
+        <div><dt>Date</dt><dd>TBD</dd></div>
+        <div><dt>Format</dt><dd>Half-day workshop</dd></div>
         <div class="hero-cta">
-          <a href="#cfp" class="btn-primary">Submit Paper</a>
-          <a href="#schedule" class="btn-outline">View Program</a>
+          <a href="#cfp" class="btn btn-solid">Submit Paper</a>
+          <a href="#schedule" class="btn btn-line">View Program</a>
         </div>
-      </div>
+      </dl>
+      <p class="hero-desc">Discover what automotive radar can and cannot do today, why it matters for autonomous driving, and how perception and simulation research can push it further together.</p>
     </div>
-  </section>
+  </header>
 
-  <!-- About -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">About the Workshop</h2>
-      </div>
-      <div class="about-text">
-        <p>Automotive radar is uniquely resilient to adverse weather and low-light conditions, yet it remains challenging to interpret and simulate. <strong>AuRa</strong> brings together researchers and practitioners from academia and industry working on automotive radar sensing, perception, and simulation. Through invited talks, contributed presentations, and a panel discussion, we explore advances in radar signal processing, multimodal perception, and physics-based and generative simulation. A central theme is the connection between perception and simulation, including how realistic synthetic radar data can support the training and evaluation of autonomous driving systems.</p>
-      </div>
-    </div>
-  </section>
+  <main>
 
-  <!-- Speakers -->
-  <section id="speakers" class="section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Invited Speakers</h2>
-      </div>
-      <div class="people-grid speakers-grid">
-
-        <div class="person-card">
-          <div class="avatar" data-initials="FH" style="--grad: linear-gradient(135deg, #1a0e40, #7c3aed)">
-            <img src="images/felix-heide.jpg" alt="Felix Heide" class="avatar-img" id="photo-heide" onerror="this.style.display='none'">
-          </div>
-          <div class="person-info">
-<h3 class="person-name">Prof. Felix Heide</h3>
-            <p class="person-affil">Princeton University · Torc Robotics</p>
-            <div class="person-links">
-              <a href="https://www.cs.princeton.edu/~fheide/" target="_blank" rel="noopener">Website ↗</a>
-            </div>
-          </div>
+    <!-- About -->
+    <section id="about">
+      <div class="wrap sec">
+        <h2 class="sec-title">About the Workshop</h2>
+        <div class="sec-body">
+          <p class="about-text">Automotive radar is uniquely resilient to adverse weather and low-light conditions, yet it remains challenging to interpret and simulate. <strong>AuRa</strong> brings together researchers and practitioners from academia and industry working on automotive radar sensing, perception, and simulation.</p>
+          <p class="about-more">Through invited talks, contributed presentations, and a panel discussion, we explore advances in radar signal processing, multimodal perception, and physics-based and generative simulation. A central theme is the connection between perception and simulation, including how realistic synthetic radar data can support the training and evaluation of autonomous driving systems.</p>
         </div>
-
-        <div class="person-card">
-          <div class="avatar" data-initials="OB" style="--grad: linear-gradient(135deg, #0a2a1a, #059669)">
-            <img src="images/oded-bialer.jpeg" alt="Oded Bialer" class="avatar-img" id="photo-bialer">
-          </div>
-          <div class="person-info">
-<h3 class="person-name">Dr. Oded Bialer</h3>
-            <p class="person-affil">General Motors</p>
-            <div class="person-links">
-              <a href="https://www.linkedin.com/in/oded-bialer-phd-b89664138/" target="_blank" rel="noopener">Website ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="person-card">
-          <div class="avatar" data-initials="MM" style="--grad: linear-gradient(135deg, #0a2a3a, #00d4ff)">
-            <img src="images/marius-montebaur.png" alt="Marius Montebaur" class="avatar-img" id="photo-montebaur">
-          </div>
-          <div class="person-info">
-<h3 class="person-name">Marius Montebaur</h3>
-            <p class="person-affil">NVIDIA</p>
-            <div class="person-links">
-              <a href="https://developer.nvidia.com/blog/author/mmontebaur/" target="_blank" rel="noopener">Website ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="person-card">
-          <div class="avatar" data-initials="CB" style="--grad: linear-gradient(135deg, #2a0a0a, #dc2626)">
-            <img src="images/clement-barthes.jpg" alt="Clement Barthes" class="avatar-img" id="photo-barthes" onerror="this.style.display='none'">
-          </div>
-          <div class="person-info">
-<h3 class="person-name">Dr. Clement Barthes</h3>
-            <p class="person-affil">Congruent</p>
-            <div class="person-links">
-              <a href="https://congruent.io" target="_blank" rel="noopener">Website ↗</a>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Schedule -->
-  <section id="schedule">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Program</h2>
+    <!-- Speakers -->
+    <section id="speakers">
+      <div class="wrap">
+        <h2 class="sec-title">Invited Speakers</h2>
+        <div class="speakers">
+
+          <a class="speaker" href="https://www.cs.princeton.edu/~fheide/" target="_blank" rel="noopener">
+            <div class="photo" data-initials="FH"><img src="images/felix-heide.jpg" alt="Felix Heide" onerror="this.remove()"></div>
+            <h3>Prof. Felix Heide</h3>
+            <p>Princeton University<br>Torc Robotics</p>
+          </a>
+
+          <a class="speaker" href="https://www.linkedin.com/in/oded-bialer-phd-b89664138/" target="_blank" rel="noopener">
+            <div class="photo" data-initials="OB"><img src="images/oded-bialer.jpeg" alt="Oded Bialer" onerror="this.remove()"></div>
+            <h3>Dr. Oded Bialer</h3>
+            <p>General Motors</p>
+          </a>
+
+          <a class="speaker" href="https://developer.nvidia.com/blog/author/mmontebaur/" target="_blank" rel="noopener">
+            <div class="photo" data-initials="MM"><img src="images/marius-montebaur.png" alt="Marius Montebaur" onerror="this.remove()"></div>
+            <h3>Marius Montebaur</h3>
+            <p>NVIDIA</p>
+          </a>
+
+          <a class="speaker" href="https://congruent.io" target="_blank" rel="noopener">
+            <div class="photo" data-initials="CB"><img src="images/clement-barthes.jpg" alt="Clement Barthes" onerror="this.remove()"></div>
+            <h3>Dr. Clement Barthes</h3>
+            <p>Congruent</p>
+          </a>
+
+        </div>
       </div>
-      <!-- <div class="schedule-legend">
-        <span class="legend-item legend-orga">Logistics</span>
-        <span class="legend-item legend-keyn">Keynote</span>
-        <span class="legend-item legend-chal">Oral Presentation</span>
-        <span class="legend-item legend-disc">Break / Discussion</span>
-      </div> -->
-      <div class="table-wrap">
-        <table class="schedule-table">
+    </section>
+
+    <!-- Program -->
+    <section id="schedule">
+      <div class="wrap">
+        <h2 class="sec-title">Program</h2>
+        <table class="program">
           <tbody>
-            <tr class="row-orga">
-              <td class="time">13:20 – 13:30</td>
-              <td class="event"><strong>Welcome &amp; Introduction</strong></td>
-              <td class="dur">10 min</td>
-            </tr>
-            <tr class="row-keyn">
-              <td class="time">13:30 – 14:00</td>
-              <td class="event"><strong>Keynote 1</strong>, TBD</td>
-              <td class="dur">30 min</td>
-            </tr>
-            <tr class="row-keyn">
-              <td class="time">14:00 – 14:30</td>
-              <td class="event"><strong>Keynote 2</strong>, TBD</td>
-              <td class="dur">30 min</td>
-            </tr>
-            <tr class="row-keyn">
-              <td class="time">14:30 – 15:00</td>
-              <td class="event"><strong>Keynote 3</strong>, TBD</td>
-              <td class="dur">30 min</td>
-            </tr>
-            <tr class="row-chal">
-              <td class="time">15:00 – 15:10</td>
-              <td class="event"><strong>Oral Presentation 1</strong></td>
-              <td class="dur">10 min</td>
-            </tr>
-            <tr class="row-chal">
-              <td class="time">15:10 – 15:20</td>
-              <td class="event"><strong>Oral Presentation 2</strong></td>
-              <td class="dur">10 min</td>
-            </tr>
-            <tr class="row-chal">
-              <td class="time">15:20 – 15:30</td>
-              <td class="event"><strong>Oral Presentation 3</strong></td>
-              <td class="dur">10 min</td>
-            </tr>
-            <tr class="row-disc">
-              <td class="time">15:30 – 16:00</td>
-              <td class="event"><strong>Poster Session &amp; Coffee Break</strong></td>
-              <td class="dur">30 min</td>
-            </tr>
-            <tr class="row-keyn">
-              <td class="time">16:00 – 16:30</td>
-              <td class="event"><strong>Keynote 4</strong>, TBD</td>
-              <td class="dur">30 min</td>
-            </tr>
-            <tr class="row-keyn">
-              <td class="time">16:30 – 17:00</td>
-              <td class="event"><strong>Keynote 5</strong>, TBD</td>
-              <td class="dur">30 min</td>
-            </tr>
-            <tr class="row-keyn">
-              <td class="time">17:00 – 17:30</td>
-              <td class="event"><strong>Keynote 6</strong>, TBD</td>
-              <td class="dur">30 min</td>
-            </tr>
-            <tr class="row-purp">
-              <td class="time">17:30 – 18:00</td>
-              <td class="event"><strong>Panel Discussion</strong></td>
-              <td class="dur">30 min</td>
-            </tr>
-            <tr class="row-orga last-row">
-              <td class="time">18:00 – 18:05</td>
-              <td class="event"><strong>Closing Remarks</strong></td>
-              <td class="dur">5 min</td>
-            </tr>
+            <tr class="k-orga"><td class="t">13:20–13:30</td><td class="k">Opening</td><td class="e">Welcome &amp; Introduction</td><td class="d">10 min</td></tr>
+            <tr class="k-keyn"><td class="t">13:30–14:00</td><td class="k">Keynote</td><td class="e">Keynote 1 <span class="tba">Speaker TBD</span></td><td class="d">30 min</td></tr>
+            <tr class="k-keyn"><td class="t">14:00–14:30</td><td class="k">Keynote</td><td class="e">Keynote 2 <span class="tba">Speaker TBD</span></td><td class="d">30 min</td></tr>
+            <tr class="k-keyn"><td class="t">14:30–15:00</td><td class="k">Keynote</td><td class="e">Keynote 3 <span class="tba">Speaker TBD</span></td><td class="d">30 min</td></tr>
+            <tr class="k-oral"><td class="t">15:00–15:10</td><td class="k">Oral</td><td class="e">Oral Presentation 1</td><td class="d">10 min</td></tr>
+            <tr class="k-oral"><td class="t">15:10–15:20</td><td class="k">Oral</td><td class="e">Oral Presentation 2</td><td class="d">10 min</td></tr>
+            <tr class="k-oral"><td class="t">15:20–15:30</td><td class="k">Oral</td><td class="e">Oral Presentation 3</td><td class="d">10 min</td></tr>
+            <tr class="k-brk"><td class="t">15:30–16:00</td><td class="k">Posters</td><td class="e">Poster Session &amp; Coffee Break</td><td class="d">30 min</td></tr>
+            <tr class="k-keyn"><td class="t">16:00–16:30</td><td class="k">Keynote</td><td class="e">Keynote 4 <span class="tba">Speaker TBD</span></td><td class="d">30 min</td></tr>
+            <tr class="k-keyn"><td class="t">16:30–17:00</td><td class="k">Keynote</td><td class="e">Keynote 5 <span class="tba">Speaker TBD</span></td><td class="d">30 min</td></tr>
+            <tr class="k-keyn"><td class="t">17:00–17:30</td><td class="k">Keynote</td><td class="e">Keynote 6 <span class="tba">Speaker TBD</span></td><td class="d">30 min</td></tr>
+            <tr class="k-panel"><td class="t">17:30–18:00</td><td class="k">Panel</td><td class="e">Panel Discussion</td><td class="d">30 min</td></tr>
+            <tr class="k-orga"><td class="t">18:00–18:05</td><td class="k">Closing</td><td class="e">Closing Remarks</td><td class="d">5 min</td></tr>
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Call for Papers -->
-  <section id="cfp" class="section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Call for Papers</h2>
-      </div>
+    <!-- Call for Papers -->
+    <section id="cfp">
+      <div class="wrap">
+        <h2 class="sec-title">Call for Papers</h2>
 
-      <h3 class="cfp-subsection-title">Important Dates</h3>
-      <ul class="dates-list">
-        <li class="date-row">
-          <span class="date-row-label">Submission Opens</span>
-          <span class="date-row-value">February 15, 2027 <span class="date-tz">(AOE)</span></span>
-          <span class="countdown" data-date="2027-02-15T23:59:59-12:00"></span>
-        </li>
-        <li class="date-row date-row-highlight">
-          <span class="date-row-label">Submission Deadline</span>
-          <span class="date-row-value">March 19, 2027 <span class="date-tz">(AOE)</span></span>
-          <span class="countdown" data-date="2027-03-19T23:59:59-12:00"></span>
-        </li>
-        <li class="date-row">
-          <span class="date-row-label">Notification to Authors</span>
-          <span class="date-row-value">April 9, 2027 <span class="date-tz">(AOE)</span></span>
-          <span class="countdown" data-date="2027-04-09T23:59:59-12:00"></span>
-        </li>
-        <li class="date-row">
-          <span class="date-row-label">Camera-Ready Deadline</span>
-          <span class="date-row-value">April 23, 2027 <span class="date-tz">(AOE)</span></span>
-          <span class="countdown" data-date="2027-04-23T23:59:59-12:00"></span>
-        </li>
-      </ul>
+        <ol class="dates">
+          <li><span class="dl">Submission opens</span><span class="dv">Feb 15, 2027</span><span class="countdown" data-date="2027-02-15T23:59:59-12:00"></span></li>
+          <li class="due"><span class="dl">Submission deadline</span><span class="dv">Mar 19, 2027</span><span class="countdown" data-date="2027-03-19T23:59:59-12:00"></span></li>
+          <li><span class="dl">Notification</span><span class="dv">Apr 9, 2027</span><span class="countdown" data-date="2027-04-09T23:59:59-12:00"></span></li>
+          <li><span class="dl">Camera-ready</span><span class="dv">Apr 23, 2027</span><span class="countdown" data-date="2027-04-23T23:59:59-12:00"></span></li>
+        </ol>
+        <p class="aoe">All deadlines are 23:59 Anywhere on Earth.</p>
 
-      <div class="cfp-content cfp-single">
-        <div class="cfp-block">
-          <h3 class="cfp-subsection-title">Topics of Interest (not limited to)</h3>
-          <ul class="topic-list">
-            <li>Automotive radar sensing, signal processing, and representation learning</li>
-            <li>Radar-based detection, tracking, segmentation, and scene understanding</li>
-            <li>Multimodal perception fusing radar with camera, lidar, and other sensors</li>
-            <li>Generative and physics-based automotive radar simulation</li>
-            <li>Raw radar signal modeling and synthesis</li>
-            <li>Automotive radar novel view synthesis and neural scene representations</li>
-            <li>Datasets, benchmarks, and metrics for automotive radar perception and simulation</li>
-            <li>Radar simulation for training and evaluation of autonomous driving systems</li>
-          </ul>
+        <div class="sec sec-tight">
+          <h3 class="sub-title">Topics</h3>
+          <div class="sec-body">
+            <p class="sub-intro">Topics of interest include, but are not limited to:</p>
+            <ol class="topics">
+              <li>Automotive radar sensing, signal processing, and representation learning</li>
+              <li>Radar-based detection, tracking, segmentation, and scene understanding</li>
+              <li>Multimodal perception fusing radar with camera, lidar, and other sensors</li>
+              <li>Generative and physics-based automotive radar simulation</li>
+              <li>Raw radar signal modeling and synthesis</li>
+              <li>Automotive radar novel view synthesis and neural scene representations</li>
+              <li>Datasets, benchmarks, and metrics for automotive radar perception and simulation</li>
+              <li>Radar simulation for training and evaluation of autonomous driving systems</li>
+            </ol>
+          </div>
         </div>
-        <div class="cfp-block">
-          <h3 class="cfp-subsection-title">Submission Guidelines</h3>
-          <ul class="guidelines-list">
-            <li>
-              <span class="guideline-title">Tracks</span>
-              <ul class="guideline-sublist">
-                <li><strong>Proceedings track (archival):</strong> Novel full papers presenting previously unpublished work. Unlimited references and appendix. Accepted papers are included in the workshop proceedings.</li>
-                <li><strong>Non-archival track:</strong> Either 4-page extended abstracts, or 8–10 page versions of recently published work. Unlimited references and appendix. These papers are not included in the proceedings.</li>
-              </ul>
-            </li>
-            <li>
-              <span class="guideline-title">Template</span>
-              Submissions must follow the official CVPR 2027 style, using the official CVPR 2027 LaTeX template, and be submitted in PDF format.
-            </li>
-            <li>
-              <span class="guideline-title">Presentation</span>
-              All accepted papers are presented as posters following the main-conference guidelines; 3 accepted papers are selected for oral presentations.
-            </li>
-            <li>
-              <span class="guideline-title">Archival Policy</span>
-              The proceedings track is archival: accepted papers appear in the official workshop proceedings. The non-archival track is not included in the proceedings, so you retain the right to submit that work elsewhere.
-            </li>
-            <li>
-              <span class="guideline-title">Review Process</span>
-              Full papers and extended abstracts undergo a double-blind review and must therefore be fully anonymized; versions of recently published work are exempt from anonymization.
-            </li>
-          </ul>
-          <div class="cfp-submit">
-            <a href="https://openreview.net" target="_blank" rel="noopener" class="btn-submit">Submit on OpenReview ↗</a>
-            <!-- <span class="cfp-submit-note">Submissions open July 20, 2026 · deadline August 20, 2026 (AOE)</span> -->
+
+        <div class="sec sec-tight">
+          <h3 class="sub-title">Tracks</h3>
+          <div class="sec-body tracks">
+            <div class="track track-a">
+              <h4>Proceedings track <span>Archival</span></h4>
+              <p>Novel full papers presenting previously unpublished work. Unlimited references and appendix. Accepted papers are included in the workshop proceedings.</p>
+            </div>
+            <div class="track track-b">
+              <h4>Non-archival track <span>Non-archival</span></h4>
+              <p>Either 4-page extended abstracts, or 8–10 page versions of recently published work. Unlimited references and appendix. These papers are not included in the proceedings.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec sec-tight">
+          <h3 class="sub-title">Guidelines</h3>
+          <div class="sec-body">
+            <dl class="rules">
+              <dt>Template</dt>
+              <dd>Submissions must follow the official CVPR 2027 style, using the official CVPR 2027 LaTeX template, and be submitted in PDF format.</dd>
+              <dt>Presentation</dt>
+              <dd>All accepted papers are presented as posters following the main-conference guidelines; 3 accepted papers are selected for oral presentations.</dd>
+              <dt>Archival policy</dt>
+              <dd>The proceedings track is archival: accepted papers appear in the official workshop proceedings. The non-archival track is not included in the proceedings, so you retain the right to submit that work elsewhere.</dd>
+              <dt>Review</dt>
+              <dd>Full papers and extended abstracts undergo a double-blind review and must therefore be fully anonymized; versions of recently published work are exempt from anonymization.</dd>
+            </dl>
+            <a href="https://openreview.net" target="_blank" rel="noopener" class="btn btn-solid">Submit on OpenReview ↗</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Organizers -->
-  <section id="organizers">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Organizers</h2>
+    <!-- Organizers -->
+    <section id="organizers">
+      <div class="wrap">
+        <h2 class="sec-title">Organizers</h2>
+        <div class="organizers">
+
+          <a class="organizer" href="https://tomerborreda.github.io/" target="_blank" rel="noopener">
+            <div class="photo" data-initials="TB"><img src="images/tomer-borreda.jpg" alt="Tomer Borreda" onerror="this.remove()"></div>
+            <h3>Tomer Borreda</h3>
+            <p>Technion</p>
+          </a>
+
+          <a class="organizer" href="https://www.linkedin.com/in/merav-keidar-6346b02a8/" target="_blank" rel="noopener">
+            <div class="photo" data-initials="MK"><img src="images/merav-keidar.jpeg" alt="Merav Keidar" onerror="this.remove()"></div>
+            <h3>Merav Keidar</h3>
+            <p>Technion</p>
+          </a>
+
+          <a class="organizer" href="https://infosci.cornell.edu/~rajalakshmi/" target="_blank" rel="noopener">
+            <div class="photo" data-initials="RN"><img src="images/rajalakshmi-nandakumar.jpg" alt="Rajalakshmi Nandakumar" onerror="this.remove()"></div>
+            <h3>Prof. Rajalakshmi Nandakumar</h3>
+            <p>Cornell Tech</p>
+          </a>
+
+          <a class="organizer" href="https://ykasten.github.io/" target="_blank" rel="noopener">
+            <div class="photo" data-initials="YK"><img src="images/yoni-kasten.jpg" alt="Yoni Kasten" onerror="this.remove()"></div>
+            <h3>Prof. Yoni Kasten</h3>
+            <p>Technion · NVIDIA</p>
+          </a>
+
+          <a class="organizer" href="https://orlitany.github.io/" target="_blank" rel="noopener">
+            <div class="photo" data-initials="OL"><img src="images/or-litany.jpg" alt="Or Litany" onerror="this.remove()"></div>
+            <h3>Prof. Or Litany</h3>
+            <p>Technion · NVIDIA</p>
+          </a>
+
+        </div>
       </div>
-      <div class="people-grid organizers-grid">
+    </section>
 
-        <div class="person-card organizer-card">
-          <div class="avatar avatar-sm" data-initials="TB" style="--grad: linear-gradient(135deg, #0a2a3a, #00d4ff)">
-            <img src="images/tomer-borreda.jpg" alt="Tomer Borreda" class="avatar-img" id="photo-borreda" onerror="this.style.display='none'">
-          </div>
-          <h3 class="person-name">Tomer Borreda</h3>
-          <p class="person-affil">Technion</p>
-          <a href="https://tomerborreda.github.io/" target="_blank" rel="noopener" class="person-link-sm">Website ↗</a>
-        </div>
-
-        <div class="person-card organizer-card">
-          <div class="avatar avatar-sm" data-initials="MK" style="--grad: linear-gradient(135deg, #2a0a40, #9333ea)">
-            <img src="images/merav-keidar.jpeg" alt="Merav Keidar" class="avatar-img">
-          </div>
-          <h3 class="person-name">Merav Keidar</h3>
-          <p class="person-affil">Technion</p>
-          <a href="https://www.linkedin.com/in/merav-keidar-6346b02a8/" target="_blank" rel="noopener" class="person-link-sm">Website ↗</a>
-        </div>
-
-        <div class="person-card organizer-card">
-          <div class="avatar avatar-sm" data-initials="RN" style="--grad: linear-gradient(135deg, #2a1a0a, #ea580c)">
-            <img src="images/rajalakshmi-nandakumar.jpg" alt="Rajalakshmi Nandakumar" class="avatar-img" id="photo-nandakumar" onerror="this.style.display='none'">
-          </div>
-          <h3 class="person-name">Prof. Rajalakshmi Nandakumar</h3>
-          <p class="person-affil">Cornell Tech</p>
-          <a href="https://infosci.cornell.edu/~rajalakshmi/" target="_blank" rel="noopener" class="person-link-sm">Website ↗</a>
-        </div>
-
-        <div class="person-card organizer-card">
-          <div class="avatar avatar-sm" data-initials="YK" style="--grad: linear-gradient(135deg, #0d1b2a, #0ea5e9)">
-            <img src="images/yoni-kasten.jpg" alt="Yoni Kasten" class="avatar-img" id="photo-kasten" onerror="this.style.display='none'">
-          </div>
-          <h3 class="person-name">Prof. Yoni Kasten</h3>
-          <p class="person-affil">Technion · NVIDIA</p>
-          <a href="https://ykasten.github.io/" target="_blank" rel="noopener" class="person-link-sm">Website ↗</a>
-        </div>
-
-        <div class="person-card organizer-card">
-          <div class="avatar avatar-sm" data-initials="OL" style="--grad: linear-gradient(135deg, #2a0a0a, #dc2626)">
-            <img src="images/or-litany.jpg" alt="Or Litany" class="avatar-img" id="photo-litany" onerror="this.style.display='none'">
-          </div>
-          <h3 class="person-name">Prof. Or Litany</h3>
-          <p class="person-affil">Technion · NVIDIA</p>
-          <a href="https://orlitany.github.io/" target="_blank" rel="noopener" class="person-link-sm">Website ↗</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- Footer -->
   <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">AuRa</div>
-      <!-- <p class="footer-sub">1<sup>st</sup> Workshop on Automotive Radar<br>NeurIPS 2026 · Sydney, Australia</p> -->
-      <p class="footer-sub">1<sup>st</sup> Workshop on Automotive Radar</p>
-      <p class="footer-contact">
-        Contact: <a href="mailto:tomerborreda@campus.technion.ac.il">tomerborreda@campus.technion.ac.il</a>
-      </p>
+    <div class="wrap foot">
+      <div class="foot-brand">AuRa</div>
+      <div class="foot-meta">
+        <!-- <p>1<sup>st</sup> Workshop on Automotive Radar<br>NeurIPS 2026 · Sydney, Australia</p> -->
+        <p>1<sup>st</sup> Workshop on Automotive Radar</p>
+        <p>Contact: <a href="mailto:tomerborreda@campus.technion.ac.il">tomerborreda@campus.technion.ac.il</a></p>
+      </div>
     </div>
   </footer>
 
