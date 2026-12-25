@@ -106,7 +106,7 @@
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, R + 2, 0, Math.PI * 2);
-    ctx.fillStyle = '#0c1222';
+    ctx.fillStyle = getComputedStyle(canvas).getPropertyValue('--radar-disc').trim() || '#0c1222';
     ctx.fill();
     ctx.clip();
 
@@ -250,6 +250,8 @@
   const onResize = () => { resize(); if (reduceMotion || (visible && !animId)) draw(); };
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', onResize);
+  // The disc colour comes from CSS; repaint a still frame when the theme changes.
+  window.addEventListener('themechange', () => { if (!animId) draw(); });
   // Fonts can reflow the hero after load (esp. on iOS), changing the radar width.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
 
@@ -392,6 +394,40 @@
 
   window.addEventListener('scroll', setActive, { passive: true });
   setActive();
+})();
+
+
+// ---- THEME TOGGLE ---------------------------------------------------------------
+(function () {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  const root = document.documentElement;
+
+  function label() {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.classList.add('theme-fade');
+    root.setAttribute('data-theme', next);
+    clearTimeout(btn._fade);
+    btn._fade = setTimeout(() => root.classList.remove('theme-fade'), 350);
+    window.dispatchEvent(new Event('themechange'));
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+
+  // Follow the system setting until the visitor picks a theme themselves.
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  mq.addEventListener && mq.addEventListener('change', e => {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (err) {}
+    if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); label(); }
+  });
+
+  label();
 })();
 
 
