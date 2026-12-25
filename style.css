@@ -491,7 +491,7 @@ footer .aurora {
   }
   .hero-title { display: contents; }
   #hero h1 { grid-area: title; font-size: clamp(3.4rem, 19vw, 5.25rem); }
-  .hero-kicker { grid-area: kicker; }
+  .hero-kicker { grid-area: kicker; font-size: clamp(1.05rem, 5.3vw, 1.55rem); }
   .hero-radar { grid-area: radar; width: 104px; padding-bottom: 0; }
   .hero-facts { grid-template-columns: 1fr; }
   .hero-facts > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
