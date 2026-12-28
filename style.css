@@ -234,12 +234,13 @@ section { padding: 5.5rem 0; border-bottom: 1px solid var(--line); }
 .sec .sec-title { margin-bottom: 0; }
 
 .about-text {
-  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
-.about-more { margin-top: 1.5rem; max-width: 40rem; color: var(--muted); }
+.about-more { margin-top: 1.5rem; font-size: 1.2rem; line-height: 1.55; color: var(--text); }
+.about-text, .about-more { text-wrap: pretty; }
 
 /* ---- PHOTOS ---- */
 .photo {
@@ -497,7 +498,7 @@ footer .aurora {
   .hero-facts { grid-template-columns: 1fr; }
   .hero-facts > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
   .hero-facts > div { padding: 0.9rem 0; }
-  .hero-desc { font-size: 1.05rem; }
+  .hero-desc, .about-more { font-size: 1.05rem; }
 
   .program, .program tbody, .program tr, .program td { display: block; }
   .program tr { display: grid; grid-template-columns: 1fr auto; background: var(--bg); box-shadow: inset 5px 0 0 var(--c); border-bottom: 2px solid var(--paper); padding: 0.8rem 1rem 0.8rem 1.25rem; }
