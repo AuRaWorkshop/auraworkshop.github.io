@@ -13,10 +13,10 @@
   --paper:  #ffffff;
   --band:   #f1f3f6;
 
-  --blue:   #2f45ff;   /* primary: ultramarine */
+  --blue:   #3d5f8c;   /* primary: slate blue */
 
   /* Program categories: flat print colours, each with a pale band */
-  --keyn:   #2f45ff;  --keyn-bg:  #e8ebff;
+  --keyn:   #3d5f8c;  --keyn-bg:  #e7edf5;
   --oral:   #00866a;  --oral-bg:  #dff2ec;
   --brk:    #c98500;  --brk-bg:   #fbf0d6;
   --panel:  #e2461f;  --panel-bg: #fde6df;
@@ -45,8 +45,8 @@
   --on-ink: #0b0f1a;
   --night:  #05080f;
 
-  --blue:   #8391ff;
-  --keyn:   #8f9bff;  --keyn-bg:  rgba(110, 125, 255, 0.14);
+  --blue:   #8fb0d8;
+  --keyn:   #8fb0d8;  --keyn-bg:  rgba(110, 150, 205, 0.14);
   --oral:   #3fd0a3;  --oral-bg:  rgba(40, 190, 150, 0.13);
   --brk:    #f2b84b;  --brk-bg:   rgba(240, 170, 40, 0.12);
   --panel:  #ff8a68;  --panel-bg: rgba(255, 110, 70, 0.13);
@@ -65,7 +65,7 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease !important;
 }
 
-::selection { background: var(--blue); color: #fff; }
+::selection { background: var(--blue); color: var(--on-ink); }
 
 html { scroll-behavior: smooth; scroll-padding-top: 60px; }
 html, body { overflow-x: clip; }
@@ -95,12 +95,11 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: super; }
   font-weight: 600;
   padding: 0.85rem 1.5rem;
   border: 1.5px solid var(--ink);
-  transition: background 0.15s, color 0.15s;
 }
 .btn:hover { text-decoration: none; }
 .btn-arrow { display: inline-block; width: .88em; height: .88em; margin: 0 .05em 0 .065em; vertical-align: -.09em; fill: currentColor; }
 .btn-solid { background: var(--ink); color: var(--on-ink); }
-.btn-solid:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn-solid:hover { background: var(--blue); border-color: var(--blue); color: var(--on-ink); }
 .btn-line { color: var(--ink); }
 .btn-line:hover { background: var(--ink); color: var(--on-ink); }
 
