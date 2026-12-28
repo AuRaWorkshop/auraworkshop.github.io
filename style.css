@@ -205,7 +205,8 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: super; }
 .hero-facts .hero-cta { display: flex; gap: 0.6rem; align-items: center; }
 
 .hero-desc {
-  max-width: 44rem;
+  max-width: 60rem;
+  text-wrap: balance;
   font-size: 1.2rem;
   line-height: 1.55;
   color: var(--text);
