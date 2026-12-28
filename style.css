@@ -323,17 +323,17 @@ section { padding: 5.5rem 0; border-bottom: 1px solid var(--line); }
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0 var(--gutter);
+  gap: 1rem;
 }
 .dates li {
   display: flex;
   flex-direction: column;
-  padding-top: 1rem;
-  border-top: 2px solid var(--line);
+  padding: 1.25rem;
+  background: var(--band);
 }
 .dates .dl { font-size: 0.9rem; color: var(--muted); }
 .dates .dv {
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
   font-weight: 700;
   font-stretch: 108%;
   letter-spacing: -0.02em;
@@ -341,12 +341,12 @@ section { padding: 5.5rem 0; border-bottom: 1px solid var(--line); }
   line-height: 1.15;
   margin: 0.2rem 0 0.35rem;
 }
-.dates .due { border-top-color: var(--blue); border-top-width: 4px; padding-top: calc(1rem - 2px); }
+.dates .due { background: var(--keyn-bg); }
 .dates .due .dl { color: var(--blue); font-weight: 600; }
 .dates .due .dv { color: var(--blue); }
 .countdown { font-size: 0.85rem; color: var(--muted); }
 .countdown.urgent { color: var(--panel); font-weight: 600; }
-.countdown.passed { color: var(--rule); }
+.countdown.passed { color: var(--muted); }
 .aoe { font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
 
 .sec-tight { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
@@ -368,10 +368,10 @@ section { padding: 5.5rem 0; border-bottom: 1px solid var(--line); }
   color: var(--blue);
 }
 
-.tracks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
-.track { padding-top: 1rem; border-top: 4px solid var(--c); }
-.track-a { --c: var(--keyn); }
-.track-b { --c: var(--oral); }
+.tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.track { padding: 1.25rem; background: var(--bg); }
+.track-a { --c: var(--keyn); --bg: var(--keyn-bg); }
+.track-b { --c: var(--oral); --bg: var(--oral-bg); }
 .track h4 { font-size: 1.15rem; display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
 .track h4 span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c); }
 .track p { margin-top: 0.5rem; }
@@ -458,7 +458,7 @@ footer .aurora {
   .hero-facts .hero-cta { grid-column: 1 / -1; border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--rule); }
   .speakers { grid-template-columns: repeat(3, 1fr); }
   .organizers { grid-template-columns: repeat(4, 1fr); }
-  .dates { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+  .dates { grid-template-columns: repeat(2, 1fr); }
   .hero-radar { width: 220px; }
 }
 
