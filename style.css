@@ -400,6 +400,7 @@ section { padding: 5.5rem 0; border-bottom: 1px solid var(--line); }
 .organizer { color: inherit; display: block; }
 .organizer:hover { text-decoration: none; }
 .organizer .photo { aspect-ratio: 1; margin-bottom: 0.9rem; }
+.organizer .photo img { transform: scale(var(--zoom, 1)); transform-origin: var(--focus, 50% 20%); }
 .organizer h3 { font-size: 1.02rem; font-weight: 600; }
 .organizer:hover h3 { color: var(--blue); }
 .organizer p { font-size: 0.9rem; color: var(--muted); margin-top: 0.15rem; }
